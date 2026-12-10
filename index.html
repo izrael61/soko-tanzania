@@ -297,24 +297,30 @@
     const RECENT_KEY = 'SOKO_TZ_RECENTLY_VIEWED';
 
     /* =========================================================================
-       SOKO DATABASE & SERVER BRIDGE (NEON DATA API REST + NODE.JS SERVER)
+       SOKO DATABASE & SERVER BRIDGE (NODE.JS + NEON POSTGRESQL DEFAULT)
        ========================================================================= */
-    const DEFAULT_NEON_REST_URL = 'https://ep-calm-recipe-bicuil1k.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1';
+    const DEFAULT_SERVER_URL = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.startsWith('http'))
+      ? window.location.origin
+      : 'https://soko-fsen.onrender.com';
 
     const SokoDatabaseBridge = {
       getConfig() {
         try {
-          return JSON.parse(localStorage.getItem(API_CONFIG_KEY) || 'null') || {
-            mode: 'NEON_DATA_API_REST', // 'LOCAL_STORAGE' | 'NEON_DATA_API_REST' | 'REMOTE_POSTGRES_API'
-            apiBaseUrl: DEFAULT_NEON_REST_URL,
+          const saved = JSON.parse(localStorage.getItem(API_CONFIG_KEY) || 'null');
+          if (saved && saved.apiBaseUrl && !saved.apiBaseUrl.includes('apirest')) {
+            return saved;
+          }
+          return {
+            mode: 'REMOTE_POSTGRES_API', // 'REMOTE_POSTGRES_API' | 'NEON_DATA_API_REST' | 'LOCAL_STORAGE'
+            apiBaseUrl: DEFAULT_SERVER_URL,
             neonJwtToken: '',
             autoPayWebhookReady: false,
             lastSyncedAt: null
           };
         } catch {
           return {
-            mode: 'NEON_DATA_API_REST',
-            apiBaseUrl: DEFAULT_NEON_REST_URL,
+            mode: 'REMOTE_POSTGRES_API',
+            apiBaseUrl: DEFAULT_SERVER_URL,
             neonJwtToken: '',
             autoPayWebhookReady: false,
             lastSyncedAt: null
@@ -3348,7 +3354,7 @@
             <div class="space-y-6">
               <div class="border-b border-gray-200 dark:border-gray-800 pb-4">
                 <h2 class="text-xl font-black text-gray-900 dark:text-white">Mipangilio ya Akaunti & Muunganisho wa Neon PostgreSQL</h2>
-                <p class="text-xs text-gray-500">Unganisha tovuti na Neon Data API (REST) au Seva ya Node.js (server.js).</p>
+                <p class="text-xs text-gray-500">Imeunganishwa moja kwa moja na Seva Kuu ya Node.js (server.js) na Neon PostgreSQL.</p>
               </div>
 
               <!-- Neon Data API & Server Connection Panel -->
@@ -3356,7 +3362,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Muunganisho wa Neon PostgreSQL</h3>
                   <span class="px-2.5 py-1 rounded-full font-bold ${bridgeCfg.mode !== 'LOCAL_STORAGE' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'}">
-                    ${bridgeCfg.mode === 'NEON_DATA_API_REST' ? 'Neon Data API (REST)' : (bridgeCfg.mode === 'REMOTE_POSTGRES_API' ? 'Seva ya Node.js' : 'Hifadhidata ya Ndani')}
+                    ${bridgeCfg.mode === 'REMOTE_POSTGRES_API' ? 'Seva ya Node.js + Neon' : (bridgeCfg.mode === 'NEON_DATA_API_REST' ? 'Neon Data API (REST)' : 'Hifadhidata ya Ndani')}
                   </span>
                 </div>
 
@@ -3364,14 +3370,14 @@
                   <div>
                     <label class="block font-bold mb-1">Njia ya Muunganisho</label>
                     <select name="mode" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#111827] border border-gray-300 dark:border-gray-700">
+                      <option value="REMOTE_POSTGRES_API" ${bridgeCfg.mode === 'REMOTE_POSTGRES_API' ? 'selected' : ''}>Seva Kuu ya Node.js (server.js + Neon)</option>
                       <option value="NEON_DATA_API_REST" ${bridgeCfg.mode === 'NEON_DATA_API_REST' ? 'selected' : ''}>Neon Data API (REST URL Moja kwa Moja)</option>
-                      <option value="REMOTE_POSTGRES_API" ${bridgeCfg.mode === 'REMOTE_POSTGRES_API' ? 'selected' : ''}>Seva Kuu ya Node.js (server.js)</option>
                       <option value="LOCAL_STORAGE" ${bridgeCfg.mode === 'LOCAL_STORAGE' ? 'selected' : ''}>Hifadhidata ya Ndani (Kivinjari)</option>
                     </select>
                   </div>
                   <div>
-                    <label class="block font-bold mb-1">Anwani ya Neon REST / Seva (Base URL)</label>
-                    <input name="apiBaseUrl" value="${escapeHTML(bridgeCfg.apiBaseUrl)}" placeholder="https://ep-calm-recipe-bicuil1k.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#111827] border border-gray-300 dark:border-gray-700"/>
+                    <label class="block font-bold mb-1">Anwani ya Seva (Base URL)</label>
+                    <input name="apiBaseUrl" value="${escapeHTML(bridgeCfg.apiBaseUrl)}" placeholder="https://soko-fsen.onrender.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#111827] border border-gray-300 dark:border-gray-700"/>
                   </div>
                 </div>
 
