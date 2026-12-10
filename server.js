@@ -1,6 +1,3 @@
-// server.js — Seva Kuu ya SOKO Tanzania (Node.js + Express + Neon PostgreSQL)
-// Weka DATABASE_URL_POOLED yako kwenye faili la .env (usiweke nenosiri moja kwa moja kwenye msimbo)
-
 import express from 'express';
 import cors from 'cors';
 import crypto from 'crypto';
@@ -16,23 +13,23 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 app.use(cors());
-app.use(express.json({ limit: '5mb' }));
+app.use(express.json({ limit: '10mb' }));
 app.use(express.static(__dirname));
 
-// Tumia DATABASE_URL_POOLED kutoka Neon kwa kasi na uwezo wa kupokea maombi mengi
 const connectionString = process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL;
 
 if (!connectionString) {
-  console.error('HITILAFU: Tafadhali weka DATABASE_URL_POOLED kwenye faili la .env');
-  process.exit(1);
+  console.error('HITILAFU KUU: DATABASE_URL_POOLED au DATABASE_URL haijawekwa kwenye Environment Variables!');
 }
 
-const pool = new pg.Pool({
-  connectionString,
-  ssl: { rejectUnauthorized: false }
-});
+const pool = connectionString
+  ? new pg.Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false }
+    })
+  : null;
 
-const PAYMENT_WEBHOOK_SECRET = process.env.PAYMENT_WEBHOOK_SECRET || 'badilisha_siri_ya_webhook';
+const PAYMENT_WEBHOOK_SECRET = process.env.PAYMENT_WEBHOOK_SECRET || 'SokoTanzania_SiriYaWebhook_2026';
 const PAYMENT_API_URL = process.env.PAYMENT_API_URL || '';
 const PAYMENT_API_KEY = process.env.PAYMENT_API_KEY || '';
 const PUBLIC_SERVER_URL = process.env.PUBLIC_SERVER_URL || `http://localhost:${process.env.PORT || 4000}`;
@@ -46,22 +43,50 @@ function normalizeTzMsisdn(rawPhone) {
   return digits;
 }
 
-// 1. HAKIKI AFYA YA SEVA NA HIFADHIDATA (HEALTH CHECK)
+// 1. HAKIKI AFYA YA SEVA NA NEON POSTGRESQL
 app.get('/api/health', async (_req, res) => {
+  if (!pool) {
+    return res.status(500).json({
+      status: 'ERROR',
+      error: 'DATABASE_URL_POOLED haijawekwa kwenye Render Environment Variables.'
+    });
+  }
+
   try {
-    const result = await pool.query('SELECT NOW() AS server_time');
+    const timeRes = await pool.query('SELECT NOW() AS server_time');
+    const tableCheck = await pool.query(`
+      SELECT COUNT(*)::int AS count
+      FROM information_schema.tables
+      WHERE table_schema = 'public' AND table_name = 'traders'
+    `);
+
+    if (tableCheck.rows[0].count === 0) {
+      return res.status(500).json({
+        status: 'ERROR',
+        error: 'Neon imeunganishwa, lakini majedwali hayajatengenezwa! Kimbiza soko-database.sql kwenye Neon SQL Editor.'
+      });
+    }
+
     res.json({
       status: 'OK',
       message: 'Seva ya SOKO imeunganishwa na Neon PostgreSQL kikamilifu!',
-      serverTime: result.rows[0].server_time
+      serverTime: timeRes.rows[0].server_time
     });
   } catch (err) {
-    res.status(500).json({ status: 'ERROR', error: err.message });
+    console.error('Health check error:', err);
+    res.status(500).json({
+      status: 'ERROR',
+      error: `Hitilafu ya Neon PostgreSQL: ${err.message}`
+    });
   }
 });
 
-// 2. BOOTSTRAP: VUTA DATA ZOTE ZA SOKO KWENDA KWENYE TOVUTI (index.html)
+// 2. BOOTSTRAP: VUTA DATA ZOTE ZA SOKO KWENDA KWENYE TOVUTI
 app.get('/api/soko/bootstrap', async (_req, res) => {
+  if (!pool) {
+    return res.status(500).json({ error: 'DATABASE_URL_POOLED haijawekwa kwenye seva.' });
+  }
+
   try {
     const [traders, products, orders, inquiries, reviews, sales, expenses, ads] = await Promise.all([
       pool.query('SELECT id, business_name AS "businessName", trader_type AS "traderType", full_name AS "fullName", phone, whatsapp, email, region, district, address, description, verified, is_demo AS "isDemo", created_at AS "createdAt" FROM traders ORDER BY created_at DESC'),
@@ -86,12 +111,16 @@ app.get('/api/soko/bootstrap', async (_req, res) => {
     });
   } catch (err) {
     console.error('Bootstrap error:', err);
-    res.status(500).json({ error: 'Imeshindwa kuvuta data kutoka hifadhidata.' });
+    res.status(500).json({ error: `Imeshindwa kuvuta data kutoka Neon: ${err.message}` });
   }
 });
 
 // 3. SAWAZISHA MABADILIKO KUTOKA KWENYE TOVUTI (SYNC SNAPSHOT)
 app.post('/api/soko/sync-snapshot', async (req, res) => {
+  if (!pool) {
+    return res.status(500).json({ error: 'DATABASE_URL_POOLED haijawekwa kwenye seva.' });
+  }
+
   const client = await pool.connect();
   try {
     const { traders = [], products = [], orders = [], inquiries = [], reviews = [], sales = [], expenses = [], ads = [] } = req.body || {};
@@ -201,33 +230,25 @@ app.post('/api/soko/sync-snapshot', async (req, res) => {
   } catch (err) {
     await client.query('ROLLBACK');
     console.error('Sync snapshot error:', err);
-    res.status(500).json({ error: 'Imeshindwa kusawazisha data na hifadhidata.' });
+    res.status(500).json({ error: `Imeshindwa kusawazisha data: ${err.message}` });
   } finally {
     client.release();
   }
 });
 
-// 3B. ANZISHA MALIPO YA TANGAZO KWA SIMU (AUTO-PAY USSD PUSH)
+// 4. ANZISHA MALIPO YA TANGAZO KWA SIMU (AUTO-PAY USSD PUSH)
 app.post('/api/ads/initiate-payment', async (req, res) => {
+  if (!pool) return res.status(500).json({ error: 'Hifadhidata haijaunganishwa.' });
+
   try {
     const {
-      campaignId,
-      traderId,
-      businessName,
-      title,
-      tagline,
-      category,
-      productId,
-      imageCount = 0,
-      videoCount = 0,
-      videoMinutes = 0,
-      payerPhone,
-      provider = 'AUTO_PAY_TZ'
+      campaignId, traderId, businessName, title, tagline, category, productId,
+      imageCount = 0, videoCount = 0, videoMinutes = 0, payerPhone, provider = 'AUTO_PAY_TZ'
     } = req.body || {};
 
     const normalizedPhone = normalizeTzMsisdn(payerPhone);
     if (!normalizedPhone) {
-      return res.status(400).json({ error: 'Weka namba sahihi ya simu ya malipo (mf. 0712345678 au 255712345678).' });
+      return res.status(400).json({ error: 'Weka namba sahihi ya simu ya malipo.' });
     }
 
     const imgs = Math.max(0, Math.floor(Number(imageCount || 0)));
@@ -258,10 +279,6 @@ app.post('/api/ads/initiate-payment', async (req, res) => {
       [id, traderId, businessName || 'Mfanyabiashara wa SOKO', title, tagline, category, productId || null, imgs, vids, mins, totalCost, paymentReference, provider]
     );
 
-    let gatewayStatus = 'PENDING_USSD_PUSH';
-    let gatewayMessage = 'Ombi la malipo limeandaliwa. Weka PIN yako kwenye simu ili kukamilisha.';
-
-    // Iwapo umeweka PAYMENT_API_URL na PAYMENT_API_KEY kwenye .env, tuma ombi moja kwa moja kwa mtoa huduma
     if (PAYMENT_API_URL && PAYMENT_API_KEY) {
       const gatewayRes = await fetch(PAYMENT_API_URL, {
         method: 'POST',
@@ -282,12 +299,10 @@ app.post('/api/ads/initiate-payment', async (req, res) => {
       const gatewayData = await gatewayRes.json().catch(() => ({}));
       if (!gatewayRes.ok) {
         return res.status(502).json({
-          error: gatewayData.message || 'Mtoa huduma wa malipo amekataa ombi la USSD Push.',
+          error: gatewayData.message || 'Mtoa huduma wa malipo amekataa ombi.',
           paymentReference
         });
       }
-      gatewayStatus = gatewayData.status || 'PENDING_USSD_PUSH';
-      gatewayMessage = gatewayData.message || gatewayMessage;
     }
 
     res.status(201).json({
@@ -298,90 +313,53 @@ app.post('/api/ads/initiate-payment', async (req, res) => {
       phone: normalizedPhone,
       paymentStatus: 'INASUBIRI_MALIPO',
       campaignStatus: 'HAIJAWASHWA',
-      gatewayStatus,
-      message: gatewayMessage
+      message: 'Ombi la malipo limeandaliwa. Weka PIN yako kwenye simu ili kukamilisha.'
     });
   } catch (err) {
     console.error('Initiate ad auto-pay error:', err);
-    res.status(500).json({ error: 'Hitilafu wakati wa kuanzisha malipo ya kiotomatiki.' });
+    res.status(500).json({ error: `Hitilafu: ${err.message}` });
   }
 });
 
-// 3C. ANGALIA HALI YA MALIPO YA TANGAZO KWA KUMBUKUMBU (POLLING)
-app.get('/api/ads/:reference/status', async (req, res) => {
-  try {
-    const { reference } = req.params;
-    const result = await pool.query(
-      `SELECT id, payment_reference AS "paymentReference", total_cost AS "totalCost",
-              payment_status AS "paymentStatus", campaign_status AS "campaignStatus",
-              expires_at::text AS "expiresAt"
-       FROM ad_campaigns
-       WHERE payment_reference = $1`,
-      [reference]
-    );
-    if (result.rows.length === 0) {
-      return res.status(404).json({ error: 'Kumbukumbu ya malipo haikupatikana.' });
-    }
-    const row = result.rows[0];
-    res.json({ ...row, totalCost: Number(row.totalCost) });
-  } catch (err) {
-    console.error('Ad payment status check error:', err);
-    res.status(500).json({ error: 'Imeshindwa kuhakiki hali ya malipo.' });
-  }
-});
-
-// 4. WEBHOOK YA MALIPO YA KIOTOMATIKI (MOBILE MONEY AUTO-PAY)
+// 5. WEBHOOK YA UTHIBITISHO WA MALIPO
 app.post('/api/webhooks/mobile-money', async (req, res) => {
+  if (!pool) return res.status(500).json({ error: 'Hifadhidata haijaunganishwa.' });
+
   try {
     const signature = String(req.headers['x-webhook-signature'] || '');
-    const rawBody = req.rawBody ? req.rawBody : JSON.stringify(req.body || {});
+    const rawBody = JSON.stringify(req.body || {});
     const expectedSig = crypto
       .createHmac('sha256', PAYMENT_WEBHOOK_SECRET)
       .update(rawBody)
       .digest('hex');
 
-    if (!signature || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSig))) {
+    if (!signature || signature !== expectedSig) {
       return res.status(403).json({ error: 'Saini ya Webhook imekataliwa.' });
     }
 
     const { reference, status, amountPaid } = req.body || {};
-    if (!reference) {
-      return res.status(400).json({ error: 'Kumbukumbu ya malipo (reference) inahitajika.' });
-    }
-
     if (status === 'SUCCESS' || status === 'PAID') {
-      const updated = await pool.query(
+      await pool.query(
         `UPDATE ad_campaigns
          SET payment_status = 'IMELIPWA',
              campaign_status = 'Linatumika',
              expires_at = NOW() + INTERVAL '30 days'
-         WHERE payment_reference = $1 AND total_cost <= $2
-         RETURNING id, trader_id, title, total_cost`,
+         WHERE payment_reference = $1 AND total_cost <= $2`,
         [reference, Number(amountPaid || 0)]
       );
-
-      if (updated.rows.length === 0) {
-        return res.status(404).json({ error: 'Kampeni haikupatikana au kiasi kilicholipwa hakitoshi.' });
-      }
-    } else if (status === 'FAILED' || status === 'CANCELLED') {
-      await pool.query(
-        `UPDATE ad_campaigns
-         SET payment_status = 'IMESHINDIKANA',
-             campaign_status = 'HAIJAWASHWA'
-         WHERE payment_reference = $1`,
-        [reference]
-      );
     }
-
     res.json({ received: true, reference, status });
   } catch (err) {
-    console.error('Webhook processing error:', err);
-    res.status(500).json({ error: 'Hitilafu wakati wa kuchakata Webhook.' });
+    res.status(500).json({ error: err.message });
   }
+});
+
+// SPA FALLBACK
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
-  console.log(`Seva ya SOKO inafanya kazi kwenye bandari (Port) ${PORT}`);
-  console.log(`Fungua tovuti yako hapa: http://localhost:${PORT}`);
+  console.log(`Seva ya SOKO inafanya kazi kwenye bandari ${PORT}`);
 });
