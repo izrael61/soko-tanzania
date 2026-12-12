@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOKO — Soko Moja, Fursa Nyingi. | Soko la Kidijitali Tanzania</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23DC2626'/%3E%3Cstop offset='100%25' stop-color='%23991B1B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cg transform='translate(10,10) scale(1.375)' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 11L16 5L27 11V21L16 27L5 21V11Z'/%3E%3Cpath d='M11 13.5C11 11.8 13.2 10.5 16 10.5C18.8 10.5 21 11.8 21 13.5C21 15.2 18.8 16 16 16C13.2 16 11 16.8 11 18.5C11 20.2 13.2 21.5 16 21.5C18.8 21.5 21 20.2 21 18.5'/%3E%3C/g%3E%3C/svg%3E" />
-  <meta name="description" content="SOKO — Soko Moja, Fursa Nyingi. Jukwaa la kidijitali linalounganisha wauzaji wa jumla, wauzaji wa rejareja na wanunuzi kote Tanzania kwa sarafu ya TZS." />
+  <meta name="description" content="SOKO — Soko Moja, Fursa Nyingi. Jukwaa la kidijitali linalounganisha wauzaji wa jumla, wauzaji wa rejareja na wanunuzi kote Tanzania kwa sarafu ya TZS bila ada ya kujiunga." />
+
+  <!-- Google tag (gtag.js) - Replace G-XXXXXXXXXX with your GA4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +26,14 @@
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: { soko: { red: '#DC2626', darkRed: '#B91C1C', crimson: '#991B1B', warm: '#FAF8F6' } },
+          colors: {
+            soko: {
+              red: '#DC2626',
+              darkRed: '#B91C1C',
+              crimson: '#991B1B',
+              warm: '#FAF8F6'
+            }
+          },
           boxShadow: {
             'card': '0 10px 30px -5px rgba(17, 24, 39, 0.08)',
             'card-dark': '0 10px 30px -5px rgba(0, 0, 0, 0.45)',
@@ -127,7 +144,7 @@
     <div id="modal-content" class="bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-up"></div>
   </div>
 
-  <!-- BOTTOM SECTION: REVIEWS, OWNER, DODOMA OFFICE, FEES, PAYMENTS, SERVICES & LEGITIMACY -->
+  <!-- BOTTOM SECTION: REVIEWS, OWNER, DODOMA OFFICE, ZERO FEES, PAYMENTS, SERVICES & LEGITIMACY -->
   <footer class="bg-[#111827] text-gray-300 border-t border-gray-800 mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
       <div id="footer-reviews-block" class="space-y-4"></div>
@@ -147,7 +164,7 @@
             </div>
           </div>
           <p class="text-sm text-gray-400 leading-relaxed">
-            Jukwaa rasmi la biashara ya kidijitali Tanzania linalomilikiwa na <strong class="text-white">Boniphace Augustine</strong>. Usajili wa akaunti ni bure kabisa (hakuna ada ya kujiunga — TZS 0).
+            Jukwaa rasmi la biashara ya kidijitali Tanzania linalomilikiwa na <strong class="text-white">Boniphace Augustine</strong>. Usajili wa akaunti na ufunguzi wa duka ni bure kabisa (hakuna ada ya kujiunga — TZS 0).
           </p>
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-800/90 border border-gray-700 text-xs text-gray-300">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
@@ -206,6 +223,12 @@
     const DEFAULT_SERVER_URL = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.startsWith('http'))
       ? window.location.origin
       : 'https://soko-fsen.onrender.com';
+
+    function trackAnalyticsEvent(eventName, params = {}) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    }
 
     const SokoDatabaseBridge = {
       getConfig() {
@@ -475,6 +498,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       updateNavHighlight();
       renderCurrentView();
+      trackAnalyticsEvent('page_view', { page_path: `/${route}`, page_title: document.title });
       const main = document.getElementById('app-root');
       if (main) main.focus({ preventScroll: true });
     }
@@ -899,6 +923,7 @@
       appState.loggedInTraderId = newTrader.id;
       updateNavHighlight();
       renderCurrentView();
+      trackAnalyticsEvent('trader_registered_free', { region: newTrader.region });
       showToast('Akaunti yako imethibitishwa na kufunguliwa bure!');
     }
 
@@ -949,6 +974,32 @@
       showToast('Bidhaa imechapishwa sokoni!');
     }
 
+    function pollClickPesaPaymentStatus(ref, campaignId, baseUrl) {
+      let attempts = 0;
+      const timer = setInterval(async () => {
+        attempts++;
+        try {
+          const res = await fetch(`${baseUrl}/api/ads/payment-status/${encodeURIComponent(ref)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.paymentStatus === 'IMELIPWA') {
+              clearInterval(timer);
+              const ad = DB.ads.find(a => a.id === campaignId);
+              if (ad) {
+                ad.paymentStatus = 'IMELIPWA';
+                ad.status = 'Linatumika';
+                saveDB(DB, true);
+                renderCurrentView();
+              }
+              showToast('Malipo ya ClickPesa yamethibitishwa! Tangazo linaanza kutumika.');
+              return;
+            }
+          }
+        } catch {}
+        if (attempts >= 24) clearInterval(timer);
+      }, 5000);
+    }
+
     async function initiateClickPesaAd(e) {
       e.preventDefault();
       const trader = DB.traders.find(t => t.id === appState.loggedInTraderId);
@@ -978,8 +1029,13 @@
           body: JSON.stringify({ campaignId, traderId: trader.id, businessName: trader.businessName, title, tagline, category: 'Kilimo', imageCount, payerPhone })
         });
         const data = await res.json();
-        if (res.ok && data.ok) showToast(`ClickPesa USSD Push imetumwa (${formatTZS(totalCost)}). Ref: ${data.orderReference}`);
-        else showToast(data.error || 'Imeshindwa kutuma ombi la ClickPesa.', 'error');
+        if (res.ok && data.ok) {
+          trackAnalyticsEvent('initiate_clickpesa_ad_payment', { value: totalCost, currency: 'TZS' });
+          showToast(`ClickPesa USSD Push imetumwa (${formatTZS(totalCost)}). Ref: ${data.orderReference}`);
+          if (data.orderReference) pollClickPesaPaymentStatus(data.orderReference, campaignId, base);
+        } else {
+          showToast(data.error || 'Imeshindwa kutuma ombi la ClickPesa.', 'error');
+        }
       } catch { showToast('Imeshindwa kuwasiliana na seva.', 'error'); }
     }
 
@@ -1049,6 +1105,7 @@
       });
       saveDB(DB);
       closeModal();
+      trackAnalyticsEvent('place_soko_order', { value: qty * p.price, currency: 'TZS', item_name: p.name });
       showToast(`Oda ${orderId} imetumwa!`);
     }
 
