@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SOKO — Soko Moja, Fursa Nyingi. | Soko la Kidijitali Tanzania</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23DC2626'/%3E%3Cstop offset='100%25' stop-color='%23991B1B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cg transform='translate(10,10) scale(1.375)' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 11L16 5L27 11V21L16 27L5 21V11Z'/%3E%3Cpath d='M11 13.5C11 11.8 13.2 10.5 16 10.5C18.8 10.5 21 11.8 21 13.5C21 15.2 18.8 16 16 16C13.2 16 11 16.8 11 18.5C11 20.2 13.2 21.5 16 21.5C18.8 21.5 21 20.2 21 18.5'/%3E%3C/g%3E%3C/svg%3E" />
-  <meta name="description" content="SOKO ni jukwaa la kidijitali linalomilikiwa na Boniphace Augustine, linalounganisha wauzaji wa jumla, rejareja na wanunuzi kote Tanzania bila ada ya kujiunga." />
+  <meta name="description" content="SOKO — Soko Moja, Fursa Nyingi. Jukwaa la kidijitali linalounganisha wauzaji wa jumla, wauzaji wa rejareja na wanunuzi kote Tanzania kwa sarafu ya TZS." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -105,63 +105,91 @@
   <main id="app-root" tabindex="-1" class="flex-1 pt-16 sm:pt-20"></main>
 
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 px-2 py-2 flex items-center justify-around shadow-2xl" aria-label="Menyu ya Simu">
-    <button data-nav="nyumbani" onclick="navigateTo('nyumbani')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold"><span>Home</span></button>
-    <button data-nav="gundua" onclick="navigateTo('gundua')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold"><span>Explore</span></button>
-    <button data-nav="portal" onclick="navigateTo('portal')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold"><span>Login</span></button>
-    <button data-nav="kuhusu" onclick="navigateTo('kuhusu')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold"><span>About</span></button>
+    <button data-nav="nyumbani" onclick="navigateTo('nyumbani')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </button>
+    <button data-nav="gundua" onclick="navigateTo('gundua')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <span>Explore</span>
+    </button>
+    <button data-nav="portal" onclick="navigateTo('portal')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span>Login</span>
+    </button>
+    <button data-nav="kuhusu" onclick="navigateTo('kuhusu')" class="mobile-bottom-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[11px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>About</span>
+    </button>
   </nav>
 
   <div id="modal-backdrop" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="if(event.target===this) closeModal()">
     <div id="modal-content" class="bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-up"></div>
   </div>
 
+  <!-- BOTTOM SECTION: REVIEWS, OWNER, DODOMA OFFICE, FEES, PAYMENTS, SERVICES & LEGITIMACY -->
   <footer class="bg-[#111827] text-gray-300 border-t border-gray-800 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+      <div id="footer-reviews-block" class="space-y-4"></div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center font-black text-white">S</div>
+            <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+                <path d="M5 11L16 5L27 11V21L16 27L5 21V11Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M11 13.5C11 11.8 13.2 10.5 16 10.5C18.8 10.5 21 11.8 21 13.5C21 15.2 18.8 16 16 16C13.2 16 11 16.8 11 18.5C11 20.2 13.2 21.5 16 21.5C18.8 21.5 21 20.2 21 18.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div>
               <span class="text-2xl font-black text-white tracking-tight">SOKO</span>
               <p class="text-xs text-red-400 font-semibold">Soko Moja, Fursa Nyingi.</p>
             </div>
           </div>
           <p class="text-sm text-gray-400 leading-relaxed">
-            Jukwaa rasmi la biashara ya kidijitali Tanzania linalomilikiwa na <strong>Boniphace Augustine</strong>. Hakuna ada ya usajili wala kujiunga (TZS 0).
+            Jukwaa rasmi la biashara ya kidijitali Tanzania linalomilikiwa na <strong class="text-white">Boniphace Augustine</strong>. Usajili wa akaunti ni bure kabisa (hakuna ada ya kujiunga — TZS 0).
           </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-800/90 border border-gray-700 text-xs text-gray-300">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            Usajili Bure (TZS 0) • Sarafu: TZS
+          </div>
         </div>
 
         <div>
           <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Kurasa Muhimu</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><button onclick="navigateTo('nyumbani')" class="hover:text-red-400">Home — Karibu SOKO</button></li>
-            <li><button onclick="navigateTo('gundua')" class="hover:text-red-400">Explore — Bidhaa na Biashara</button></li>
-            <li><button onclick="navigateTo('portal')" class="hover:text-red-400">Login — Mfanyabiashara</button></li>
-            <li><button onclick="navigateTo('kuhusu')" class="hover:text-red-400">About — Kuhusu SOKO</button></li>
+            <li><button onclick="navigateTo('nyumbani')" class="hover:text-red-400 transition-colors">Home — Karibu SOKO</button></li>
+            <li><button onclick="navigateTo('gundua')" class="hover:text-red-400 transition-colors">Explore — Gundua Bidhaa & Biashara</button></li>
+            <li><button onclick="navigateTo('portal')" class="hover:text-red-400 transition-colors">Login — Dashibodi ya Mfanyabiashara</button></li>
+            <li><button onclick="navigateTo('kuhusu')" class="hover:text-red-400 transition-colors">About — Kuhusu SOKO</button></li>
+            <li><button onclick="openTrackOrderModal()" class="hover:text-red-400 transition-colors">Fuatilia Hali ya Oda Yako</button></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Huduma & Malipo</h3>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Huduma, Malipo & Uhalali</h3>
           <ul class="space-y-2.5 text-sm text-gray-400">
-            <li>Usajili na ufunguzi wa duka: <strong class="text-white">Bure (TZS 0)</strong></li>
-            <li>Soko la Jumla, Rejareja & Oda za Wateja</li>
-            <li>Daftari la Mauzo, Matumizi, Faida & AI</li>
+            <li>Usajili & ufunguzi wa duka: <strong class="text-white">Bure (TZS 0)</strong></li>
+            <li>Huduma: Jumla, rejareja, oda, mauzo, matumizi, ripoti & matangazo</li>
             <li>Malipo: M-Pesa, Mixx by Yas, Airtel Money, HaloPesa & Lipa Unapopokea</li>
+            <li>Usalama & Upatikanaji: OTP ya usajili, saini ya Webhook & muundo rafiki kwa wote</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Ofisi & Mawasiliano</h3>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Mmiliki, Ofisi na Mawasiliano</h3>
           <ul class="space-y-2.5 text-sm">
-            <li class="text-xs text-gray-300">1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma</li>
-            <li><a href="mailto:augustinboniphace@gmail.com" class="hover:text-red-400 break-all">augustinboniphace@gmail.com</a></li>
-            <li><a href="https://wa.me/255785322981" target="_blank" rel="noopener" class="hover:text-red-400">0785322981 / +255 785 322 981</a></li>
+            <li class="text-xs text-gray-300"><strong class="text-white">Mmiliki:</strong> Boniphace Augustine</li>
+            <li class="text-xs text-gray-300 leading-relaxed">
+              <strong class="text-white">Ofisi:</strong> 1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma
+            </li>
+            <li><a href="mailto:augustinboniphace@gmail.com" class="hover:text-red-400 transition-colors break-all">augustinboniphace@gmail.com</a></li>
+            <li><a href="https://wa.me/255785322981" target="_blank" rel="noopener" class="hover:text-red-400 transition-colors">0785322981 / +255 785 322 981 (Simu & WhatsApp)</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
         <p>© 2026 SOKO Tanzania — Mmiliki: Boniphace Augustine (@Soko.webapp). Haki zote zimehifadhiwa.</p>
         <p>1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma</p>
       </div>
@@ -169,10 +197,11 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = 'SOKO_TZ_PLATFORM_V2';
+    const STORAGE_KEY = 'SOKO_TZ_PLATFORM_V1';
     const API_CONFIG_KEY = 'SOKO_TZ_API_BRIDGE_CONFIG';
     const THEME_KEY = 'SOKO_TZ_THEME';
     const FAV_KEY = 'SOKO_TZ_FAVOURITES';
+    const RECENT_KEY = 'SOKO_TZ_RECENTLY_VIEWED';
 
     const DEFAULT_SERVER_URL = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.startsWith('http'))
       ? window.location.origin
@@ -196,10 +225,12 @@
           if (!res.ok) return false;
           const remoteData = await res.json();
           if (remoteData && Array.isArray(remoteData.traders) && Array.isArray(remoteData.products)) {
-            const cleanedAds = (remoteData.ads || []).filter(a => a.id !== 'ADV-501' && a.id !== 'ADV-502');
-            DB = { ...getDefaultSeedData(), ...remoteData, ads: cleanedAds };
-            saveDB(DB, true);
-            return true;
+            if (remoteData.traders.length > 0 || remoteData.products.length > 0) {
+              const filteredAds = (remoteData.ads || []).filter(a => a.id !== 'ADV-501' && a.id !== 'ADV-502');
+              DB = { ...getDefaultSeedData(), ...remoteData, ads: filteredAds, isDemoSeeded: false };
+              saveDB(DB, true);
+              return true;
+            }
           }
         } catch {}
         return false;
@@ -221,15 +252,15 @@
     };
 
     const CATEGORIES = [
-      { id: 'Kilimo', label: 'Kilimo' },
-      { id: 'Vyakula na Vinywaji', label: 'Vyakula na Vinywaji' },
-      { id: 'Elektroniki', label: 'Elektroniki' },
-      { id: 'Mavazi na Mitindo', label: 'Mavazi na Mitindo' },
-      { id: 'Vifaa vya Ujenzi', label: 'Vifaa vya Ujenzi' },
-      { id: 'Samani', label: 'Samani' },
-      { id: 'Vipodozi', label: 'Vipodozi' },
-      { id: 'Vifaa vya Nyumbani', label: 'Vifaa vya Nyumbani' },
-      { id: 'Huduma', label: 'Huduma' }
+      { id: 'Kilimo', label: 'Kilimo', desc: 'Nafaka, mbogamboga, matunda na pembejeo za kilimo' },
+      { id: 'Vyakula na Vinywaji', label: 'Vyakula na Vinywaji', desc: 'Mchele, mafuta, unga, viungo na vinywaji asilia' },
+      { id: 'Elektroniki', label: 'Elektroniki', desc: 'Simu janja, kompyuta, vifaa vya umeme na sola' },
+      { id: 'Mavazi na Mitindo', label: 'Mavazi na Mitindo', desc: 'Vitenge, nguo za kisasa, viatu na mapambo' },
+      { id: 'Vifaa vya Ujenzi', label: 'Vifaa vya Ujenzi', desc: 'Saruji, nondo, mabati, rangi na vifaa vya mabomba' },
+      { id: 'Samani', label: 'Samani', desc: 'Makabati, vitanda, meza za ofisi na sofa imara' },
+      { id: 'Vipodozi', label: 'Vipodozi', desc: 'Mafuta asilia ya ngozi, manukato na bidhaa za urembo' },
+      { id: 'Vifaa vya Nyumbani', label: 'Vifaa vya Nyumbani', desc: 'Vyombo vya jikoni, magodoro, mapazia na vifaa vya usafi' },
+      { id: 'Huduma', label: 'Huduma', desc: 'Usafirishaji, ufundi, uchapishaji na ushauri wa biashara' }
     ];
 
     const TANZANIA_REGIONS = {
@@ -266,15 +297,41 @@
       'Kusini Pemba': ['Chake Chake', 'Mkoani']
     };
 
+    function generateProductArtwork(seed, category) {
+      const palettes = [
+        { bg1: '#1F2937', bg2: '#111827', accent: '#DC2626', light: '#FCA5A5' },
+        { bg1: '#991B1B', bg2: '#450A0A', accent: '#F87171', light: '#FEE2E2' },
+        { bg1: '#18181B', bg2: '#27272A', accent: '#EF4444', light: '#FECACA' },
+        { bg1: '#7F1D1D', bg2: '#111827', accent: '#DC2626', light: '#F3F4F6' }
+      ];
+      const p = palettes[seed % palettes.length];
+      return `
+        <svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="grad-${seed}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${p.bg1}"/><stop offset="100%" stop-color="${p.bg2}"/></linearGradient></defs>
+          <rect width="400" height="260" fill="url(#grad-${seed})"/>
+          <circle cx="330" cy="45" r="75" fill="${p.accent}" fill-opacity="0.18"/>
+          <circle cx="65" cy="225" r="90" fill="${p.accent}" fill-opacity="0.14"/>
+          <g transform="translate(145, 58)">
+            <rect x="0" y="0" width="110" height="110" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="${p.light}" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M32 45L55 32L78 45V69L55 82L32 69V45Z" stroke="${p.light}" stroke-width="3" fill="${p.accent}" fill-opacity="0.28"/>
+            <circle cx="55" cy="57" r="10" fill="#FFFFFF" fill-opacity="0.85"/>
+          </g>
+          <rect x="24" y="206" width="165" height="28" rx="8" fill="#000000" fill-opacity="0.45"/>
+          <text x="36" y="224" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1">${escapeHTML((category || 'SOKO').toUpperCase())}</text>
+        </svg>`;
+    }
+
     function formatTZS(amount) { return 'TZS ' + (Number(amount) || 0).toLocaleString('en-US'); }
     function escapeHTML(str) {
       return str == null ? '' : String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     async function hashPassword(plainText) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode('SOKO_TZ_SALT_2026::' + plainText);
-      const buf = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      try {
+        const encoder = new TextEncoder();
+        const data = encoder.encode('SOKO_TZ_SALT_2026::' + plainText);
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch { return 'hash_' + plainText.length; }
     }
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
@@ -298,48 +355,61 @@
       loggedInTraderId: null,
       portalAuthMode: 'login',
       pendingVerification: null,
-      filters: { search: '', category: '', region: '' },
+      filters: { search: '', category: '', region: '', district: '', traderType: '', maxPrice: '', sortBy: 'featured' },
+      selectedBusinessFilterId: null,
       aiDraftOutput: ''
     };
 
-    // ADV-501 and ADV-502 intentionally removed
     function getDefaultSeedData() {
       return {
+        isDemoSeeded: true,
         traders: [
           {
             id: 'TRD-001', isDemo: true, businessName: 'Kilimanjaro Agro & Nafaka Jumla',
             traderType: 'Muuzaji wa Jumla', fullName: 'Juma Mwinyimvua', phone: '0712445566',
-            whatsapp: '255712445566', email: 'augustinboniphace@gmail.com', region: 'Dodoma', district: 'Dodoma Mjini',
-            address: '1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma',
-            description: 'Wasambazaji wa nafaka na bidhaa za jumla kote Tanzania.', verified: true, passwordHash: 'demo'
+            whatsapp: '255712445566', email: 'augustinboniphace@gmail.com', region: 'Kilimanjaro', district: 'Moshi Mjini',
+            address: 'Mtaa wa Sokoni, Karibu na Stendi Kuu, Moshi',
+            description: 'Wasambazaji wa nafaka, mchele, maharage na mafuta ya kupikia kwa bei ya jumla kote Tanzania.',
+            verified: true, passwordHash: 'demo_hash_1', createdAt: '2026-01-10T08:00:00Z'
           },
           {
             id: 'TRD-002', isDemo: true, businessName: 'Dodoma Smart Electronics & Solar',
             traderType: 'Muuzaji wa Rejareja', fullName: 'Neema Mwakalinga', phone: '0754889900',
             whatsapp: '255754889900', email: 'augustinboniphace@gmail.com', region: 'Dodoma', district: 'Dodoma Mjini',
-            address: '1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma',
-            description: 'Simu janja, mifumo ya sola na vifaa vya umeme.', verified: true, passwordHash: 'demo'
+            address: 'Mpwapwa Road/Jamhuri Street, Dodoma',
+            description: 'Simu janja, mifumo ya sola, televisheni na vifaa halisi vya umeme vyenye waranti.',
+            verified: true, passwordHash: 'demo_hash_2', createdAt: '2026-01-14T09:30:00Z'
+          },
+          {
+            id: 'TRD-003', isDemo: true, businessName: 'Mwanza Victoria Mavazi & Vitenge',
+            traderType: 'Wote (Jumla na Rejareja)', fullName: 'Amina Selemani', phone: '0784112233',
+            whatsapp: '255784112233', email: 'augustinboniphace@gmail.com', region: 'Mwanza', district: 'Nyamagana',
+            address: 'Nyamagana Mtaa wa Rufiji, Mwanza',
+            description: 'Vitenge halisi, magauni ya kisasa, viatu na mitindo ya jumla na rejareja.',
+            verified: true, passwordHash: 'demo_hash_3', createdAt: '2026-01-20T11:15:00Z'
           }
         ],
         products: [
-          { id: 'PRD-101', traderId: 'TRD-001', name: 'Mchele Super Kyela (Gunia 50kg)', category: 'Kilimo', price: 115000, unit: 'Gunia (50kg)', stock: 120, minOrder: 2, published: true, description: 'Mchele safi wa Kyela kwa bei ya jumla.' },
-          { id: 'PRD-103', traderId: 'TRD-002', name: 'Seti ya Sola 200W + Betri 100Ah', category: 'Elektroniki', price: 485000, unit: 'Seti', stock: 18, minOrder: 1, published: true, description: 'Seti kamili ya sola yenye waranti.' }
+          { id: 'PRD-101', isDemo: true, traderId: 'TRD-001', name: 'Mchele Super Kyela (Gunia 50kg)', category: 'Kilimo', price: 115000, unit: 'Gunia (50kg)', stock: 120, minOrder: 2, published: true, artworkSeed: 1, description: 'Mchele safi wa Kyela uliopembuliwa vizuri, hauna mawe wala uchafu. Unafaa kwa biashara na matumizi ya nyumbani.' },
+          { id: 'PRD-102', isDemo: true, traderId: 'TRD-001', name: 'Mafuta ya Alizeti Safi (Ndoo 20L)', category: 'Vyakula na Vinywaji', price: 78000, unit: 'Ndoo (Lita 20)', stock: 85, minOrder: 1, published: true, artworkSeed: 2, description: 'Mafuta ya alizeti yaliyokamuliwa kitaalamu, yasiyo na harufu kali na mazuri kwa mapishi yote.' },
+          { id: 'PRD-103', isDemo: true, traderId: 'TRD-002', name: 'Seti ya Sola 200W + Betri 100Ah', category: 'Elektroniki', price: 485000, unit: 'Seti', stock: 18, minOrder: 1, published: true, artworkSeed: 3, description: 'Seti kamili ya umeme wa jua inayowasha taa, TV, feni na kuchaji simu kwa uhakika.' },
+          { id: 'PRD-104', isDemo: true, traderId: 'TRD-003', name: 'Doti za Vitenge Halisi (Bundle Doti 6)', category: 'Mavazi na Mitindo', price: 96000, unit: 'Bundle (Doti 6)', stock: 45, minOrder: 1, published: true, artworkSeed: 4, description: 'Vitenge vyenye rangi angavu na pamba imara, vinafaa kwa wauzaji wa rejareja na sherehe.' }
         ],
         orders: [
-          { id: 'SOKO-2026-4812', traderId: 'TRD-001', productId: 'PRD-101', productName: 'Mchele Super Kyela (Gunia 50kg)', unitPrice: 115000, quantity: 3, totalAmount: 345000, customerName: 'Salma Hassan', customerPhone: '0713998877', region: 'Dodoma', district: 'Dodoma Mjini', address: 'Dodoma Mjini', paymentMethod: 'M-Pesa', status: 'Imethibitishwa', createdAt: new Date().toISOString() }
+          { id: 'SOKO-2026-4812', isDemo: true, traderId: 'TRD-001', productId: 'PRD-101', productName: 'Mchele Super Kyela (Gunia 50kg)', unitPrice: 115000, quantity: 3, totalAmount: 345000, customerName: 'Salma Hassan', customerPhone: '0713998877', customerEmail: '', region: 'Dodoma', district: 'Dodoma Mjini', address: 'Dodoma Mjini', instructions: 'Piga simu kabla ya kufika.', paymentMethod: 'M-Pesa', status: 'Imethibitishwa', createdAt: new Date(Date.now() - 86400000).toISOString() }
         ],
         inquiries: [
-          { id: 'INQ-901', traderId: 'TRD-001', productId: 'PRD-101', productName: 'Mchele Super Kyela (Gunia 50kg)', senderName: 'Grace Mushi', senderPhone: '0719001122', message: 'Mnatoa punguzo kwa magunia 15?', reply: '' }
+          { id: 'INQ-901', isDemo: true, traderId: 'TRD-001', productId: 'PRD-101', productName: 'Mchele Super Kyela (Gunia 50kg)', senderName: 'Grace Mushi', senderPhone: '0719001122', message: 'Habari, bei inapungua nikichukua magunia 15 kwenda Dodoma?', reply: '' }
         ],
         reviews: [
-          { id: 'REV-1', productId: 'PRD-101', author: 'Rashid K. (Dodoma)', rating: 5, comment: 'Huduma nzuri, bei wazi na mawasiliano ya haraka bila usumbufu.' },
-          { id: 'REV-2', productId: 'PRD-103', author: 'Grace M. (Arusha)', rating: 5, comment: 'Sola inafanya kazi vizuri sana na mfumo wa SOKO ni rahisi kutumia.' }
+          { id: 'REV-1', productId: 'PRD-101', author: 'Rashid K. (Dodoma)', rating: 5, comment: 'Mchele ni safi sana na usafirishaji ulikuwa wa haraka na wa kuaminika.' },
+          { id: 'REV-2', productId: 'PRD-103', author: 'Grace M. (Arusha)', rating: 5, comment: 'Seti ya sola inafanya kazi vizuri sana na huduma ya SOKO ni rahisi kutumia.' }
         ],
         sales: [
-          { id: 'SAL-1', traderId: 'TRD-001', description: 'Mauzo ya mchele magunia 5', amount: 575000, date: '2026-12-10' }
+          { id: 'SAL-1', traderId: 'TRD-001', description: 'Mauzo ya mchele magunia 5', amount: 575000, date: new Date().toISOString().slice(0, 10) }
         ],
         expenses: [
-          { id: 'EXP-1', traderId: 'TRD-001', category: 'Usafirishaji', description: 'Usafiri wa mzigo Dodoma', amount: 95000, date: '2026-12-10' }
+          { id: 'EXP-1', traderId: 'TRD-001', category: 'Usafirishaji', description: 'Gharama ya usafiri wa mzigo', amount: 95000, date: new Date().toISOString().slice(0, 10) }
         ],
         ads: []
       };
@@ -363,6 +433,30 @@
 
     let DB = loadDB();
 
+    function getFavourites() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; } }
+    function toggleFavourite(id, e) {
+      if (e) e.stopPropagation();
+      const favs = getFavourites();
+      const idx = favs.indexOf(id);
+      if (idx === -1) { favs.push(id); showToast('Imeongezwa kwenye Bidhaa Pendwa.'); }
+      else { favs.splice(idx, 1); showToast('Imeondolewa kwenye Bidhaa Pendwa.', 'info'); }
+      localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+      updateFavBadge();
+      renderCurrentView();
+    }
+    function updateFavBadge() {
+      const b = document.getElementById('fav-badge');
+      const c = getFavourites().length;
+      if (b) { b.textContent = c; b.classList.toggle('hidden', c === 0); }
+    }
+    function recordRecentlyViewed(id) {
+      try {
+        const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(x => x !== id);
+        list.unshift(id);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
+      } catch {}
+    }
+
     function initTheme() {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -372,18 +466,17 @@
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Mandhari ya Giza imewashwa.' : 'Mandhari ya Mwanga imewashwa.', 'info');
     }
-    function getFavourites() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; } }
-    function updateFavBadge() {
-      const b = document.getElementById('fav-badge');
-      const c = getFavourites().length;
-      if (b) { b.textContent = c; b.classList.toggle('hidden', c === 0); }
-    }
-    function navigateTo(route) {
+    function navigateTo(route, opts = {}) {
       appState.currentRoute = route;
+      if (opts.category !== undefined) appState.filters.category = opts.category;
+      if (opts.businessId !== undefined) appState.selectedBusinessFilterId = opts.businessId;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       updateNavHighlight();
       renderCurrentView();
+      const main = document.getElementById('app-root');
+      if (main) main.focus({ preventScroll: true });
     }
     function toggleMobileMenu(force) {
       const d = document.getElementById('mobile-drawer');
@@ -405,35 +498,58 @@
     }
 
     function renderWelcomingPage() {
+      const publishedProducts = DB.products.filter(p => p.published);
       const activeAds = (DB.ads || []).filter(a => a.id !== 'ADV-501' && a.id !== 'ADV-502' && String(a.status || '').toLowerCase().includes('linatumika'));
+
       return `
         <div class="animate-fade-up">
-          <section class="hero-market-fade-light py-14 sm:py-20 border-b border-gray-200 dark:border-gray-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div class="lg:col-span-7 space-y-6">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 text-xs font-extrabold">
-                  USAJILI BURE (TZS 0) • CLICKPESA AUTO-PAY • OTP VERIFICATION
-                </span>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
-                  Soko Moja,<br/><span class="text-red-600">Fursa Nyingi.</span>
-                </h1>
-                <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 max-w-2xl leading-relaxed">
-                  Jukwaa la kidijitali la Tanzania chini ya umiliki wa <strong>Boniphace Augustine</strong>. Fungua duka lako bure (TZS 0), tumia uthibitisho wa msimbo (OTP), na ungana na wateja nchi nzima.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3.5">
-                  <button onclick="navigateTo('gundua')" class="px-7 py-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm sm:text-base shadow-red-glow">Gundua Bidhaa Sokoni →</button>
-                  <button onclick="navigateTo('portal')" class="px-7 py-4 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-extrabold text-sm sm:text-base">Jisajili Bure (TZS 0)</button>
-                </div>
-              </div>
+          <section class="relative overflow-hidden border-b border-gray-200 dark:border-gray-800">
+            <div class="hero-market-fade-light py-14 sm:py-20 lg:py-24">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100 dark:bg-red-950/80 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                    SOKO MOJA, FURSA NYINGI • BURE KUJIUNGA (TZS 0)
+                  </div>
+                  <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 dark:text-white leading-[1.08]">
+                    Soko Moja,<br/><span class="text-red-600">Fursa Nyingi.</span>
+                  </h1>
+                  <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 max-w-2xl leading-relaxed">
+                    Ungana moja kwa moja na wauzaji wa jumla, wauzaji wa rejareja na wanunuzi kote Tanzania. Nunua bidhaa kwa bei ya TZS au fungua duka lako la kidijitali bure bila ada ya kujiunga.
+                  </p>
 
-              <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-6 shadow-xl space-y-2.5 text-xs">
-                <h2 class="text-base font-black text-red-600">Uthibitisho wa Huduma, Malipo & Uhalali</h2>
-                <p><strong>Mmiliki:</strong> Boniphace Augustine</p>
-                <p><strong>Ada ya Usajili / Kujiunga:</strong> Hakuna ada (TZS 0)</p>
-                <p><strong>Ofisi:</strong> 1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma</p>
-                <p><strong>Barua Pepe:</strong> augustinboniphace@gmail.com</p>
-                <p><strong>Simu / WhatsApp:</strong> 0785322981</p>
-                <p><strong>Malipo:</strong> M-Pesa, Mixx by Yas, Airtel Money, HaloPesa & Lipa Unapopokea</p>
+                  <form onsubmit="handleHeroSearch(event)" class="bg-white dark:bg-[#111827] p-2 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg flex flex-col sm:flex-row gap-2 max-w-2xl">
+                    <input id="hero-search-input" type="text" placeholder="Tafuta bidhaa, mkoa, au biashara (mf. mchele, sola, Dodoma)..." class="flex-1 px-4 py-3 rounded-xl bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"/>
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-red-glow">Tafuta Sokoni</button>
+                  </form>
+
+                  <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <button onclick="navigateTo('gundua')" class="px-7 py-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm sm:text-base shadow-red-glow">Gundua Bidhaa Sokoni →</button>
+                    <button onclick="navigateTo('portal')" class="px-7 py-4 rounded-2xl bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 font-extrabold text-sm sm:text-base">Ingia / Jiunge na SOKO</button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                  <div class="rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-6 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-red-600">Muhtasari wa Soko</span>
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Sarafu: TZS</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-4 rounded-2xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-200/70 dark:border-gray-800">
+                        <p class="text-2xl font-black text-red-600">${DB.traders.length}</p>
+                        <p class="text-xs font-semibold text-gray-600 dark:text-gray-400 mt-0.5">Biashara Zilizosajiliwa</p>
+                      </div>
+                      <div class="p-4 rounded-2xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-200/70 dark:border-gray-800">
+                        <p class="text-2xl font-black text-gray-900 dark:text-white">${publishedProducts.length}</p>
+                        <p class="text-xs font-semibold text-gray-600 dark:text-gray-400 mt-0.5">Bidhaa Sokoni</p>
+                      </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200/70 dark:border-red-900/50 text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+                      Weka oda moja kwa moja, fuatilia hali ya oda yako kwa namba ya kumbukumbu, au simamia biashara yako kwenye dashibodi ya mfanyabiashara.
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -453,31 +569,79 @@
           ` : ''}
 
           <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-            <h2 class="text-2xl font-black">Maoni ya Wateja</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${DB.reviews.map(r => `
-                <div class="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 space-y-2">
-                  <div class="flex justify-between text-xs font-bold">
-                    <span>${escapeHTML(r.author)}</span>
-                    <span class="text-amber-500">${'★'.repeat(r.rating)}</span>
-                  </div>
-                  <p class="text-sm text-gray-600 dark:text-gray-300">"${escapeHTML(r.comment)}"</p>
-                </div>
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-red-600">Kategoria Kuu</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white mt-1">Chagua Sekta ya Bidhaa</h2>
+              </div>
+              <button onclick="navigateTo('gundua')" class="text-sm font-bold text-red-600 hover:underline">Zote →</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              ${CATEGORIES.slice(0, 5).map(cat => `
+                <button onclick="navigateTo('gundua', { category: '${escapeHTML(cat.id)}' })" class="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 hover:border-red-500 text-left perspective-card shadow-card">
+                  <p class="text-sm font-extrabold text-gray-900 dark:text-white">${escapeHTML(cat.label)}</p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">${escapeHTML(cat.desc)}</p>
+                </button>
               `).join('')}
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-6">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-red-600">Bidhaa Zinazoonekana Sasa</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white mt-1">Bidhaa za Karibuni Sokoni</h2>
+              </div>
+              <button onclick="navigateTo('gundua')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">Tazama Zote</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${publishedProducts.slice(0, 4).map(renderProductCard).join('')}
             </div>
           </section>
         </div>
       `;
     }
 
+    function renderProductCard(p) {
+      const trader = DB.traders.find(t => t.id === p.traderId) || { businessName: 'SOKO', region: 'Dodoma', traderType: 'Muuzaji' };
+      const isFav = getFavourites().includes(p.id);
+      return `
+        <article class="rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 overflow-hidden shadow-card perspective-card flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-gray-900 cursor-pointer" onclick="openProductDetailModal('${escapeHTML(p.id)}')">
+              ${generateProductArtwork(p.artworkSeed || 1, p.category)}
+              <button onclick="toggleFavourite('${escapeHTML(p.id)}', event)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 dark:bg-gray-900/90 flex items-center justify-center text-sm font-bold ${isFav ? 'text-red-600' : 'text-gray-600 dark:text-gray-300'}" aria-label="Hifadhi Pendwa">♥</button>
+            </div>
+            <div class="p-5 space-y-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-600">${escapeHTML(p.category)}</span>
+              <h3 onclick="openProductDetailModal('${escapeHTML(p.id)}')" class="text-base font-extrabold text-gray-900 dark:text-white cursor-pointer hover:text-red-600 line-clamp-1">${escapeHTML(p.name)}</h3>
+              <p class="text-lg font-black text-red-600">${formatTZS(p.price)} <span class="text-xs font-normal text-gray-500">/ ${escapeHTML(p.unit)}</span></p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">${escapeHTML(trader.businessName)} • ${escapeHTML(trader.region)}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex gap-2">
+            <button onclick="openProductDetailModal('${escapeHTML(p.id)}')" class="flex-1 py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-xs font-bold">Maelezo</button>
+            <button onclick="openOrderModal('${escapeHTML(p.id)}')" class="flex-1 py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">Weka Oda</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      appState.filters.search = (document.getElementById('hero-search-input')?.value || '').trim();
+      navigateTo('gundua');
+    }
+
     function renderMarketplacePage() {
       const f = appState.filters;
       const q = f.search.trim().toLowerCase();
-      const list = DB.products.filter(p => {
+      const filtered = DB.products.filter(p => {
         if (!p.published) return false;
         const trader = DB.traders.find(t => t.id === p.traderId);
         if (f.category && p.category !== f.category) return false;
         if (f.region && trader && trader.region !== f.region) return false;
+        if (f.maxPrice && Number(p.price) > Number(f.maxPrice)) return false;
         if (q && !`${p.name} ${p.category} ${p.description} ${trader ? trader.businessName : ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -485,8 +649,8 @@
       return `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 animate-fade-up">
           <div class="rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-6 space-y-4">
-            <h1 class="text-2xl font-black">Gundua Bidhaa Sokoni</h1>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <h1 class="text-2xl sm:text-3xl font-black">Gundua Bidhaa Sokoni</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <input type="text" value="${escapeHTML(f.search)}" oninput="appState.filters.search=this.value; renderCurrentView();" placeholder="Tafuta bidhaa..." class="px-4 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
               <select onchange="appState.filters.category=this.value; renderCurrentView();" class="px-4 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm">
                 <option value="">Kategoria Zote</option>
@@ -496,21 +660,12 @@
                 <option value="">Mikoa Yote</option>
                 ${Object.keys(TANZANIA_REGIONS).map(r => `<option value="${escapeHTML(r)}" ${f.region === r ? 'selected' : ''}>${escapeHTML(r)}</option>`).join('')}
               </select>
+              <input type="number" value="${escapeHTML(f.maxPrice)}" oninput="appState.filters.maxPrice=this.value; renderCurrentView();" placeholder="Bei ya juu (TZS)" class="px-4 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${list.map(p => {
-              const trader = DB.traders.find(t => t.id === p.traderId) || { businessName: 'SOKO', region: 'Dodoma' };
-              return `
-                <div class="rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-5 space-y-2 shadow-card">
-                  <span class="text-[11px] font-extrabold text-red-600 uppercase">${escapeHTML(p.category)}</span>
-                  <h2 class="text-base font-extrabold">${escapeHTML(p.name)}</h2>
-                  <p class="text-lg font-black text-red-600">${formatTZS(p.price)} <span class="text-xs font-normal text-gray-500">/ ${escapeHTML(p.unit)}</span></p>
-                  <p class="text-xs text-gray-500">${escapeHTML(trader.businessName)} • ${escapeHTML(trader.region)}</p>
-                  <p class="text-xs text-gray-600 dark:text-gray-300">${escapeHTML(p.description)}</p>
-                </div>`;
-            }).join('')}
+            ${filtered.length ? filtered.map(renderProductCard).join('') : `<p class="text-sm text-gray-500">Hakuna bidhaa zilizopatikana kwa vichujio hivi.</p>`}
           </div>
         </div>
       `;
@@ -520,25 +675,10 @@
       return `
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-fade-up">
           <div class="rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-8 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 text-xs font-extrabold">Uhalali, Usalama & Huduma</span>
             <h1 class="text-3xl font-black">Kuhusu SOKO Tanzania</h1>
             <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-              SOKO inamilikiwa na kuendeshwa na <strong>Boniphace Augustine</strong>. Usajili wa akaunti na ufunguzi wa duka ni <strong>BURE kabisa (TZS 0 — hakuna ada ya kujiunga)</strong>.
+              SOKO inaunganisha wauzaji wa jumla, wauzaji wa rejareja na wanunuzi kote Tanzania kwa sarafu ya TZS, ikijumuisha usimamizi wa oda, mauzo, matumizi, ripoti, matangazo na msaidizi wa AI.
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div class="p-4 rounded-2xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-200 dark:border-gray-800 space-y-1">
-                <p class="font-extrabold text-red-600">Anwani ya Ofisi</p>
-                <p>1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma</p>
-                <p>Simu / WhatsApp: <strong>0785322981</strong></p>
-                <p>Barua Pepe: <strong>augustinboniphace@gmail.com</strong></p>
-              </div>
-              <div class="p-4 rounded-2xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-200 dark:border-gray-800 space-y-1">
-                <p class="font-extrabold text-red-600">Huduma, Malipo na Usalama</p>
-                <p>Huduma: Soko la jumla/rejareja, oda, mauzo, matumizi, ripoti, matangazo na AI.</p>
-                <p>Malipo: M-Pesa, Mixx by Yas, Airtel Money, HaloPesa na Lipa Unapopokea.</p>
-                <p>Usalama: Msimbo wa OTP wakati wa usajili, saini ya Webhook na ulinzi wa data.</p>
-              </div>
-            </div>
           </div>
         </div>
       `;
@@ -572,10 +712,10 @@
       const totalSales = mySales.reduce((s, x) => s + Number(x.amount || 0), 0);
       const totalExpenses = myExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
 
-      let tabBody = '';
+      let tabContent = '';
       switch (appState.activeDashboardTab) {
         case 'muhtasari':
-          tabBody = `<h2 class="text-xl font-black mb-4">Muhtasari wa Biashara</h2>
+          tabContent = `<h2 class="text-xl font-black mb-4">Muhtasari wa Biashara</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div class="p-4 rounded-2xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-200 dark:border-gray-800"><p class="text-gray-500">Bidhaa</p><p class="text-2xl font-black">${myProducts.length}</p></div>
               <div class="p-4 rounded-2xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-200 dark:border-gray-800"><p class="text-gray-500">Mauzo</p><p class="text-xl font-black text-emerald-600">${formatTZS(totalSales)}</p></div>
@@ -583,52 +723,52 @@
             </div>`;
           break;
         case 'bidhaa':
-          tabBody = `<h2 class="text-xl font-black mb-4">Bidhaa Zangu (${myProducts.length})</h2>
-            <form onsubmit="addTraderProduct(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 text-xs">
+          tabContent = `<h2 class="text-xl font-black mb-4">Bidhaa Zangu (${myProducts.length})</h2>
+            <form onsubmit="addTraderProduct(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-4 text-xs">
               <input name="name" required placeholder="Jina la bidhaa" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
               <input name="price" type="number" min="100" required placeholder="Bei (TZS)" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
-              <button class="py-2 px-4 rounded-xl bg-red-600 text-white font-bold">+ Ongeza</button>
-            </form>
-            ${myProducts.map(p => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs flex justify-between mb-2"><strong>${escapeHTML(p.name)}</strong><span>${formatTZS(p.price)}</span></div>`).join('')}`;
+              <input name="unit" required placeholder="Kipimo (mf. Gunia)" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+              <button class="py-2 px-4 rounded-xl bg-red-600 text-white font-bold">+ Chapisha</button>
+            </form>` + myProducts.map(p => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs flex justify-between mb-2"><strong>${escapeHTML(p.name)}</strong><span>${formatTZS(p.price)} / ${escapeHTML(p.unit)}</span></div>`).join('');
           break;
         case 'oda':
-          tabBody = `<h2 class="text-xl font-black mb-4">Oda (${myOrders.length})</h2>` + myOrders.map(o => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(o.id)}</strong> — ${escapeHTML(o.productName)} (${formatTZS(o.totalAmount)}) • ${escapeHTML(o.status)}</div>`).join('');
+          tabContent = `<h2 class="text-xl font-black mb-4">Oda Zilizopokelewa (${myOrders.length})</h2>` + myOrders.map(o => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(o.id)}</strong> — ${escapeHTML(o.productName)} (${formatTZS(o.totalAmount)}) • ${escapeHTML(o.status)}</div>`).join('');
           break;
         case 'maswali':
-          tabBody = `<h2 class="text-xl font-black mb-4">Maswali (${myInquiries.length})</h2>` + myInquiries.map(i => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(i.senderName)}:</strong> ${escapeHTML(i.message)}</div>`).join('');
+          tabContent = `<h2 class="text-xl font-black mb-4">Maswali ya Wateja (${myInquiries.length})</h2>` + myInquiries.map(i => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(i.senderName)}:</strong> ${escapeHTML(i.message)}</div>`).join('');
           break;
         case 'wateja':
-          tabBody = `<h2 class="text-xl font-black mb-4">Wateja</h2>` + myOrders.map(o => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(o.customerName)}</strong> (${escapeHTML(o.customerPhone)}) — ${escapeHTML(o.region)}</div>`).join('');
+          tabContent = `<h2 class="text-xl font-black mb-4">Wateja</h2>` + myOrders.map(o => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(o.customerName)}</strong> (${escapeHTML(o.customerPhone)}) — ${escapeHTML(o.region)}</div>`).join('');
           break;
         case 'mauzo':
-          tabBody = `<h2 class="text-xl font-black mb-4">Mauzo (${formatTZS(totalSales)})</h2>` + mySales.map(s => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs flex justify-between mb-2"><span>${escapeHTML(s.description)}</span><strong class="text-emerald-600">${formatTZS(s.amount)}</strong></div>`).join('');
+          tabContent = `<h2 class="text-xl font-black mb-4">Daftari la Mauzo (${formatTZS(totalSales)})</h2>` + mySales.map(s => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs flex justify-between mb-2"><span>${escapeHTML(s.description)}</span><strong class="text-emerald-600">${formatTZS(s.amount)}</strong></div>`).join('');
           break;
         case 'matumizi':
-          tabBody = `<h2 class="text-xl font-black mb-4">Matumizi (${formatTZS(totalExpenses)})</h2>` + myExpenses.map(e => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs flex justify-between mb-2"><span>${escapeHTML(e.description)}</span><strong class="text-red-600">${formatTZS(e.amount)}</strong></div>`).join('');
+          tabContent = `<h2 class="text-xl font-black mb-4">Daftari la Matumizi (${formatTZS(totalExpenses)})</h2>` + myExpenses.map(e => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs flex justify-between mb-2"><span>${escapeHTML(e.description)}</span><strong class="text-red-600">${formatTZS(e.amount)}</strong></div>`).join('');
           break;
         case 'ripoti':
-          tabBody = `<h2 class="text-xl font-black mb-4">Ripoti za Fedha</h2><p class="text-xs">Mauzo: <strong>${formatTZS(totalSales)}</strong> • Matumizi: <strong>${formatTZS(totalExpenses)}</strong> • Salio: <strong>${formatTZS(totalSales - totalExpenses)}</strong></p>`;
+          tabContent = `<h2 class="text-xl font-black mb-4">Ripoti ya Faida / Hasara</h2><p class="text-xs">Mauzo: <strong>${formatTZS(totalSales)}</strong> • Matumizi: <strong>${formatTZS(totalExpenses)}</strong> • Faida: <strong>${formatTZS(totalSales - totalExpenses)}</strong></p>`;
           break;
         case 'matangazo':
-          tabBody = `<h2 class="text-xl font-black mb-4">Matangazo (ClickPesa Auto-Pay)</h2>
+          tabContent = `<h2 class="text-xl font-black mb-4">Matangazo (ClickPesa Auto-Pay)</h2>
             <form onsubmit="initiateClickPesaAd(event)" class="space-y-3 text-xs mb-4">
               <input name="title" required placeholder="Kichwa cha tangazo" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
-              <input name="tagline" required placeholder="Maelezo mafupi" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+              <input name="tagline" required placeholder="Maelezo mafupi ya ofa" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
               <div class="grid grid-cols-2 gap-3">
-                <input name="imageCount" type="number" min="0" value="1" placeholder="Picha (TZS 500)" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
-                <input name="payerPhone" required value="${escapeHTML(trader.phone)}" placeholder="Simu ya malipo (mf. 0785322981)" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+                <input name="imageCount" type="number" min="0" value="1" placeholder="Idadi ya picha (TZS 500)" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+                <input name="payerPhone" required value="${escapeHTML(trader.phone)}" placeholder="Simu ya malipo" class="px-3 py-2 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
               </div>
-              <button class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-extrabold">Anzisha ClickPesa Auto-Pay</button>
+              <button class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-extrabold">Anzisha Malipo (ClickPesa)</button>
             </form>` + myAds.map(a => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-xs mb-2"><strong>${escapeHTML(a.title)}</strong> — ${formatTZS(a.totalCost)} (${escapeHTML(a.paymentStatus || a.status)})</div>`).join('');
           break;
         case 'wasifu':
-          tabBody = `<h2 class="text-xl font-black mb-4">Wasifu wa Biashara</h2><p class="text-xs"><strong>Biashara:</strong> ${escapeHTML(trader.businessName)}<br/><strong>Mmiliki:</strong> ${escapeHTML(trader.fullName)}<br/><strong>Simu:</strong> ${escapeHTML(trader.phone)}<br/><strong>Ofisi:</strong> ${escapeHTML(trader.address)}</p>`;
+          tabContent = `<h2 class="text-xl font-black mb-4">Wasifu wa Biashara</h2><p class="text-xs"><strong>Biashara:</strong> ${escapeHTML(trader.businessName)} • <strong>Simu:</strong> ${escapeHTML(trader.phone)} • <strong>Eneo:</strong> ${escapeHTML(trader.region)}</p>`;
           break;
         case 'ai':
-          tabBody = `<h2 class="text-xl font-black mb-4">Msaidizi wa Akili Bandia</h2><p class="text-xs text-gray-600 dark:text-gray-300">Pata bidhaa bora kutoka ${escapeHTML(trader.businessName)} kwa bei ya TZS nafuu. Mawasiliano: 0785322981 / augustinboniphace@gmail.com.</p>`;
+          tabContent = `<h2 class="text-xl font-black mb-4">Msaidizi wa Akili Bandia</h2><p class="text-xs text-gray-600 dark:text-gray-300">Tengeneza ujumbe wa matangazo na uchambuzi wa bidhaa za ${escapeHTML(trader.businessName)}.</p>`;
           break;
         case 'mipangilio':
-          tabBody = `<h2 class="text-xl font-black mb-4">Mipangilio</h2><p class="text-xs text-gray-500">Seva: ${escapeHTML(SokoDatabaseBridge.getConfig().apiBaseUrl)} • Usajili: Bure (TZS 0)</p>`;
+          tabContent = `<h2 class="text-xl font-black mb-4">Mipangilio ya API & Auto-Pay</h2><p class="text-xs text-gray-500">Seva: ${escapeHTML(SokoDatabaseBridge.getConfig().apiBaseUrl)}</p>`;
           break;
       }
 
@@ -638,7 +778,7 @@
             ${DASHBOARD_TABS.map(t => `<button onclick="appState.activeDashboardTab='${t.id}'; renderCurrentView();" class="shrink-0 lg:w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold ${appState.activeDashboardTab===t.id ? 'bg-red-600 text-white' : ''}">${escapeHTML(t.label)}</button>`).join('')}
             <button onclick="appState.loggedInTraderId=null; updateNavHighlight(); renderCurrentView();" class="shrink-0 lg:w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-red-600">Toka</button>
           </aside>
-          <section class="lg:col-span-9 rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-card">${tabBody}</section>
+          <section class="lg:col-span-9 rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-card">${tabContent}</section>
         </div>
       `;
     }
@@ -660,20 +800,22 @@
               </form>
             ` : !pending ? `
               <form onsubmit="requestRegistrationCode(event)" class="space-y-4">
-                <p class="text-xs text-emerald-700 dark:text-emerald-400 font-bold">Usajili ni BURE (TZS 0). Msimbo wa uthibitisho (OTP) utatumwa kabla ya kukamilisha akaunti.</p>
                 <input name="businessName" required placeholder="Jina la Biashara *" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
-                <input name="fullName" required placeholder="Jina Kamili la Mmiliki *" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
+                <input name="fullName" required placeholder="Jina Kamili *" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input name="phone" required placeholder="Namba ya Simu (mf. 0785322981) *" class="px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
+                  <input name="phone" required placeholder="Namba ya Simu *" class="px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
                   <input name="email" type="email" placeholder="Barua Pepe (Hiari)" class="px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
                 </div>
+                <select name="region" required class="w-full px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm">
+                  ${Object.keys(TANZANIA_REGIONS).map(r => `<option value="${escapeHTML(r)}">${escapeHTML(r)}</option>`).join('')}
+                </select>
                 <input name="password" type="password" required minlength="8" placeholder="Nenosiri Imara (angalau herufi 8, herufi na namba) *" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-sm"/>
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-red-600 text-white font-extrabold text-sm">TUMA MSIMBO WA UTHIBITISHO</button>
               </form>
             ` : `
               <form onsubmit="verifyRegistrationCode(event)" class="space-y-4">
                 <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-xs">
-                  <p class="font-extrabold">Ingiza Msimbo wa Tarakimu 6 Uliotumwa kwa ${escapeHTML(pending.payload.phone)}</p>
+                  <p class="font-extrabold">Ingiza Msimbo wa Tarakimu 6 Uliotumwa (${escapeHTML(pending.payload.phone)})</p>
                   ${pending.demoHint ? `<p class="mt-1">Msimbo wa majaribio: <strong>${escapeHTML(pending.demoHint)}</strong></p>` : ''}
                 </div>
                 <input name="code" required pattern="[0-9]{6}" maxlength="6" placeholder="000000" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700 text-center text-lg font-black tracking-widest"/>
@@ -700,7 +842,7 @@
         fullName: String(fd.get('fullName') || '').trim(),
         phone,
         email,
-        region: 'Dodoma',
+        region: String(fd.get('region') || 'Dodoma').trim(),
         passwordHash: await hashPassword(password)
       };
       const base = (SokoDatabaseBridge.getConfig().apiBaseUrl || '').replace(/\/$/, '');
@@ -745,7 +887,7 @@
       const newTrader = {
         id: 'TRD-' + Date.now(),
         traderType: 'Muuzaji wa Rejareja',
-        district: 'Dodoma Mjini',
+        district: TANZANIA_REGIONS[pending.payload.region]?.[0] || 'Dodoma Mjini',
         address: '1st Floor, Atiman Inn Building, Plot No. 6 Block F, Mpwapwa Road/Jamhuri Street, Dodoma',
         whatsapp: pending.payload.phone.replace(/^0/, '255'),
         verified: true,
@@ -757,7 +899,7 @@
       appState.loggedInTraderId = newTrader.id;
       updateNavHighlight();
       renderCurrentView();
-      showToast('Usajili umekamilika bure!');
+      showToast('Akaunti yako imethibitishwa na kufunguliwa bure!');
     }
 
     async function handleLogin(e) {
@@ -796,20 +938,15 @@
       if (!trader) return;
       const fd = new FormData(e.target);
       DB.products.unshift({
-        id: 'PRD-' + Date.now(),
-        traderId: trader.id,
-        name: String(fd.get('name')).trim(),
-        category: 'Kilimo',
-        price: Number(fd.get('price')),
-        unit: 'Kipande',
-        stock: 10,
-        minOrder: 1,
-        published: true,
-        description: 'Bidhaa mpya kutoka ' + trader.businessName
+        id: 'PRD-' + Date.now(), traderId: trader.id,
+        name: String(fd.get('name')).trim(), category: 'Kilimo',
+        price: Number(fd.get('price')), unit: String(fd.get('unit') || 'Kipande').trim(),
+        stock: 15, minOrder: 1, published: true, artworkSeed: 1,
+        description: 'Bidhaa kutoka ' + trader.businessName
       });
       saveDB(DB);
       renderCurrentView();
-      showToast('Bidhaa imeongezwa!');
+      showToast('Bidhaa imechapishwa sokoni!');
     }
 
     async function initiateClickPesaAd(e) {
@@ -841,14 +978,9 @@
           body: JSON.stringify({ campaignId, traderId: trader.id, businessName: trader.businessName, title, tagline, category: 'Kilimo', imageCount, payerPhone })
         });
         const data = await res.json();
-        if (res.ok && data.ok) {
-          showToast(`ClickPesa USSD Push imetumwa (${formatTZS(totalCost)}). Ref: ${data.orderReference}`);
-        } else {
-          showToast(data.error || 'Imeshindwa kutuma ombi la ClickPesa.', 'error');
-        }
-      } catch {
-        showToast('Imeshindwa kuwasiliana na seva ya ClickPesa.', 'error');
-      }
+        if (res.ok && data.ok) showToast(`ClickPesa USSD Push imetumwa (${formatTZS(totalCost)}). Ref: ${data.orderReference}`);
+        else showToast(data.error || 'Imeshindwa kutuma ombi la ClickPesa.', 'error');
+      } catch { showToast('Imeshindwa kuwasiliana na seva.', 'error'); }
     }
 
     function openModal(html) {
@@ -856,11 +988,105 @@
       document.getElementById('modal-backdrop').classList.remove('hidden');
     }
     function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
-    function openTrackOrderModal() {
-      openModal(`<div class="p-6 space-y-2"><div class="flex justify-between"><h2 class="text-lg font-black">Fuatilia Oda</h2><button onclick="closeModal()">✕</button></div><p class="text-xs text-gray-500">Oda: <strong>SOKO-2026-4812</strong> — Imethibitishwa.</p></div>`);
+
+    function openProductDetailModal(id) {
+      const p = DB.products.find(x => x.id === id);
+      if (!p) return;
+      recordRecentlyViewed(id);
+      const trader = DB.traders.find(t => t.id === p.traderId) || { businessName: 'SOKO', region: 'Dodoma', phone: '0785322981' };
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex justify-between items-start gap-4">
+            <div><span class="text-xs font-extrabold text-red-600 uppercase">${escapeHTML(p.category)}</span><h2 class="text-2xl font-black">${escapeHTML(p.name)}</h2></div>
+            <button onclick="closeModal()" class="px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 font-bold">✕</button>
+          </div>
+          <p class="text-2xl font-black text-red-600">${formatTZS(p.price)} <span class="text-xs font-normal text-gray-500">/ ${escapeHTML(p.unit)}</span></p>
+          <p class="text-sm text-gray-700 dark:text-gray-300">${escapeHTML(p.description)}</p>
+          <p class="text-xs text-gray-500">Muuzaji: <strong>${escapeHTML(trader.businessName)}</strong> (${escapeHTML(trader.region)}) • Simu: ${escapeHTML(trader.phone)}</p>
+          <button onclick="closeModal(); openOrderModal('${escapeHTML(p.id)}');" class="w-full py-3 rounded-2xl bg-red-600 text-white font-extrabold text-sm">Weka Oda Sasa</button>
+        </div>
+      `);
     }
+
+    function openOrderModal(productId) {
+      const p = DB.products.find(x => x.id === productId);
+      if (!p) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex justify-between items-center"><h2 class="text-xl font-black">Weka Oda — ${escapeHTML(p.name)}</h2><button onclick="closeModal()" class="font-bold">✕</button></div>
+          <form onsubmit="submitOrder(event, '${escapeHTML(p.id)}')" class="space-y-3 text-xs">
+            <input name="customerName" required placeholder="Jina lako kamili *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+            <input name="customerPhone" required placeholder="Namba ya simu (mf. 0785322981) *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+            <input name="quantity" type="number" min="${p.minOrder || 1}" value="${p.minOrder || 1}" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700"/>
+            <select name="paymentMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F6] dark:bg-[#0B0F17] border border-gray-300 dark:border-gray-700">
+              <option value="M-Pesa">M-Pesa</option>
+              <option value="Mixx by Yas">Mixx by Yas</option>
+              <option value="Airtel Money">Airtel Money</option>
+              <option value="HaloPesa">HaloPesa</option>
+              <option value="Lipa Unapopokea">Lipa Unapopokea</option>
+            </select>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-red-600 text-white font-extrabold text-sm">Thibitisha Oda</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitOrder(e, productId) {
+      e.preventDefault();
+      const p = DB.products.find(x => x.id === productId);
+      if (!p) return;
+      const fd = new FormData(e.target);
+      const qty = Math.max(1, Number(fd.get('quantity') || 1));
+      const orderId = 'SOKO-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      DB.orders.unshift({
+        id: orderId, traderId: p.traderId, productId: p.id, productName: p.name,
+        unitPrice: p.price, quantity: qty, totalAmount: qty * p.price,
+        customerName: String(fd.get('customerName')).trim(),
+        customerPhone: String(fd.get('customerPhone')).trim(),
+        region: 'Dodoma', district: 'Dodoma Mjini', address: 'Dodoma Mjini',
+        paymentMethod: String(fd.get('paymentMethod') || 'M-Pesa'),
+        status: 'Imepokelewa', createdAt: new Date().toISOString()
+      });
+      saveDB(DB);
+      closeModal();
+      showToast(`Oda ${orderId} imetumwa!`);
+    }
+
+    function openTrackOrderModal() {
+      openModal(`
+        <div class="p-6 space-y-3 text-xs">
+          <div class="flex justify-between"><h2 class="text-lg font-black">Fuatilia Oda Yako</h2><button onclick="closeModal()" class="font-bold">✕</button></div>
+          <p class="text-gray-500">Oda ya mfano: <strong>SOKO-2026-4812</strong> — Imethibitishwa.</p>
+          ${DB.orders.slice(0, 3).map(o => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800"><strong>${escapeHTML(o.id)}</strong> • ${escapeHTML(o.productName)} • ${formatTZS(o.totalAmount)} • <strong>${escapeHTML(o.status)}</strong></div>`).join('')}
+        </div>
+      `);
+    }
+
     function openFavouritesModal() {
-      openModal(`<div class="p-6 space-y-2"><div class="flex justify-between"><h2 class="text-lg font-black">Bidhaa Pendwa (${getFavourites().length})</h2><button onclick="closeModal()">✕</button></div></div>`);
+      const favIds = getFavourites();
+      const items = DB.products.filter(p => favIds.includes(p.id));
+      openModal(`
+        <div class="p-6 space-y-3 text-xs">
+          <div class="flex justify-between"><h2 class="text-lg font-black">Bidhaa Pendwa (${items.length})</h2><button onclick="closeModal()" class="font-bold">✕</button></div>
+          ${items.length ? items.map(p => `<div class="p-3 rounded-xl border border-gray-200 dark:border-gray-800 flex justify-between"><strong>${escapeHTML(p.name)}</strong><span>${formatTZS(p.price)}</span></div>`).join('') : `<p class="text-gray-500">Bado hujaongeza bidhaa pendwa.</p>`}
+        </div>
+      `);
+    }
+
+    function renderFooterReviews() {
+      const el = document.getElementById('footer-reviews-block');
+      if (!el) return;
+      el.innerHTML = `
+        <h3 class="text-lg font-black text-white">Maoni ya Wateja</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${DB.reviews.map(r => `
+            <div class="p-4 rounded-2xl bg-gray-800/70 border border-gray-700/80 text-xs space-y-1">
+              <div class="flex justify-between font-bold text-white"><span>${escapeHTML(r.author)}</span><span class="text-amber-400">${'★'.repeat(r.rating)}</span></div>
+              <p class="text-gray-300">"${escapeHTML(r.comment)}"</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function renderCurrentView() {
@@ -870,6 +1096,7 @@
       else if (appState.currentRoute === 'kuhusu') root.innerHTML = renderAboutPage();
       else if (appState.currentRoute === 'portal') root.innerHTML = renderPortalPage();
       else root.innerHTML = renderWelcomingPage();
+      renderFooterReviews();
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
