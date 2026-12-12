@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
+const path = require('path');
 const express = require('express');
 const { Pool } = require('pg');
 
@@ -812,6 +813,12 @@ app.get('/api/ads/payment-status/:orderReference', async (req, res) => {
 });
 
 app.get('/health', (_req, res) => res.json({ ok: true, service: 'soko-tanzania-api' }));
+
+// Serve index.html and static assets from project root
+app.use(express.static(__dirname));
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 initDatabase()
   .then(() => {
