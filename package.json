@@ -1,15 +1,17 @@
 {
   "name": "soko-tanzania-api",
   "version": "1.0.0",
-  "type": "module",
-  "description": "Seva ya API ya SOKO Tanzania iliyounganishwa na Neon PostgreSQL",
+  "description": "SOKO Tanzania backend API and web application server with Neon PostgreSQL and ClickPesa Auto-Pay.",
+  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0 <27.0.0"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "pg": "^8.12.0"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   }
 }
